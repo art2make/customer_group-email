@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <name>Отправка c разных email для разных групп</name>
+    <code>customer_group_mail</code>
+    <version>1.0</version>
+    <author>a2m</author>
+
+    <file path="catalog/model/checkout/order.php">
+        <operation>
+            <search><![CDATA['order_id'                => $order_query->row['order_id'],]]></search>
+            <add position="after">
+                <![CDATA[
+                'customer_group_id'       => $order_query->row['customer_group_id'],
+                ]]>
+            </add>
+        </operation>
+    </file>
+</modification>
